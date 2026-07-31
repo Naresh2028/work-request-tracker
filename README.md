@@ -48,14 +48,6 @@ Work_Request_Tracker.Infrastructure
 
 ## Database Relationship
 
-```
-Client (1)
-   │
-   └───────────────< WorkRequest (Many)
-                           │
-                           └──────────────< Note (Many)
-```
-
 - One Client can have many Work Requests.
 - One Work Request can have many Notes.
 
@@ -78,7 +70,7 @@ Client (1)
 1. Clone the repository.
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Naresh2028/work-request-tracker
 ```
 
 2. Update the connection string in
@@ -87,7 +79,7 @@ git clone <repository-url>
 Work_Request_Tracker.API/appsettings.json
 ```
 
-(Connection string is provided in the submission email.)
+(Connection string need to update.)
 
 3. Apply migrations
 
