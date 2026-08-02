@@ -1,6 +1,6 @@
 <Solution>
-  <Project Path="../Work_Request_Tracker.API/Work_Request_Tracker.API.csproj" />
-  <Project Path="../Work_Request_Tracker.Application/Work_Request_Tracker.Application.csproj" />
-  <Project Path="../Work_Request_Tracker.Domain/Work_Request_Tracker.Domain.csproj" />
-  <Project Path="../Work_Request_Tracker_Infrastructure/Work_Request_Tracker.Infrastructure.csproj" />
+  <Project Path="Work_Request_Tracker.API/Work_Request_Tracker.API.csproj" />
+  <Project Path="Work_Request_Tracker.Application/Work_Request_Tracker.Application.csproj" />
+  <Project Path="Work_Request_Tracker.Domain/Work_Request_Tracker.Domain.csproj" />
+  <Project Path="Work_Request_Tracker_Infrastructure/Work_Request_Tracker.Infrastructure.csproj" />
 </Solution>
