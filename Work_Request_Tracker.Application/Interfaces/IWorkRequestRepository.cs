@@ -8,7 +8,7 @@ namespace Work_Request_Tracker.Application.Interfaces
 {
     public interface IWorkRequestRepository
     {
-        Task<IEnumerable<WorkRequest>> GetAllAsync(WorkRequestQueryDto query);
+        Task<PagedResponseDto<WorkRequest>> GetAllAsync(WorkRequestQueryDto query);
         Task<WorkRequest?> GetByIdAsync(int id);
         Task CreateAsync(WorkRequest request);
         Task UpdateAsync(WorkRequest request);

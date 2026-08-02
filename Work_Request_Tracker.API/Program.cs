@@ -25,7 +25,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 // CORS Policy Configuration Default URL : http://localhost:5173
 // Need to change accordingly
 
-var orgin = builder.Configuration
+var allowedOrigins = builder.Configuration
                      .GetSection("AllowedOrigins")
                      .Get<string[]>() ?? Array.Empty<string>();
 
@@ -33,7 +33,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowClientApp", policy =>
     {
-        policy.WithOrigins(orgin)
+        policy.WithOrigins(allowedOrigins)
               .AllowAnyHeader()
               .AllowAnyMethod();
     });

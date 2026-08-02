@@ -1,7 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Microsoft.EntityFrameworkCore;
 using Work_Request_Tracker.Domain.Entities;
 
 namespace Work_Request_Tracker.Infrastructure.Persistance.Data

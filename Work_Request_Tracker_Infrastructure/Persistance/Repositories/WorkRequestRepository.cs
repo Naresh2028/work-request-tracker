@@ -22,7 +22,7 @@ namespace Work_Request_Tracker.Infrastructure.Persistance.Repositories
             await _dbContext.SaveChangesAsync();
         }
 
-        public async Task<IEnumerable<WorkRequest>> GetAllAsync(WorkRequestQueryDto query)
+        public async Task<PagedResponseDto<WorkRequest>> GetAllAsync(WorkRequestQueryDto query)
         {
             var workRequests = _dbContext.WorkRequests
                                     .Include(w => w.Client)
@@ -43,12 +43,15 @@ namespace Work_Request_Tracker.Infrastructure.Persistance.Repositories
                          w.Status == query.Status.Value);
             }
 
+            //Total Count
+            int count = await workRequests.CountAsync();
+
             // Pagination Filter
-            workRequests = workRequests
+            var items = workRequests
                         .Skip((query.PageNumber - 1) * query.PageSize)
                         .Take(query.PageSize);
 
-            return workRequests;
+            return new PagedResponseDto<WorkRequest>(items, count);
 
         }
 

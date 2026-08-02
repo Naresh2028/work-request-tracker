@@ -27,10 +27,10 @@ namespace Work_Request_Tracker.Application.Services
             return ToResponseDto(created!);
         }
 
-        public async Task<IEnumerable<WorkRequestResponseDto>> GetAllAsync(WorkRequestQueryDto query)
+        public async Task<PagedResponseDto<WorkRequestResponseDto>> GetAllAsync(WorkRequestQueryDto query)
         {
             var requests = await _repo.GetAllAsync(query);
-            return requests.Select(ToResponseDto);
+            return new PagedResponseDto<WorkRequestResponseDto>(requests.Items.Select(ToResponseDto), requests.TotalItems);
         }
 
         public async Task<WorkRequestResponseDto?> GetByIdAsync(int id)
